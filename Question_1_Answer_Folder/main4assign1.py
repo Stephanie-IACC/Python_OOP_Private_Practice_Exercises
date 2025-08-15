@@ -1,5 +1,5 @@
-from Question_1_Answer_Folder import Rectangle, Check
-
+from . import Rectangle, Check
+# . means "current folder as package"
 print("Welcome to the shape calculator")
 
 
