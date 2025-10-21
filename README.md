@@ -11,8 +11,21 @@ OOP_Assignment/
 │   ├── __init__.py           # Package initializer
 │   └── main.py               # Runs assignment 1
 │
-├── Assignment_2_Folder/      # Assignment 2 (future)
-│   ├── ...
+├── Question_2_Folder/              # Assignment 2 
+│   ├── Student Catalogue Folder    # Folder holding cvs files containing student information
+        ├── FUPRE_CHE_200_LEVEL_STUDENTS.csv
+        ├── FUPRE_COURSE_CATALOGUE_CHE_100_LEVEL.csv
+        ├── FUPRE_COURSE_CATALOGUE_CHE_200_LEVEL.csv
+        ├── FUPRE_ELECTIVE_COURSE_CATALOGUE_CHE_200_LEVEL.csv
+        ├── STUDENTS ENROLLED.csv
+    ├── __init__.py                 # Package initializer
+    ├── Enrollment_system.py        # Student Enrollement implementation
+    ├── Student_initialization.py   # Sudent information upload
+├── Question_3_Folder/              # Assignment 3 
+│   ├── HouseMart Catalogue    # Folder holding cvs files containing staff name 
+        ├── HM_staffname.csv
+    ├── __init__.py                 # Package initializer
+    ├── Products.py        # has Methods that adds, updats and deletes products    
 │
 ├── Assignment-questions.docx
 │
