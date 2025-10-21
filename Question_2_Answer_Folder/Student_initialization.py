@@ -47,8 +47,8 @@ class FUPRE_CHE_Students_200_level:
 
             for each_student_names_and_id in student_names_and_id:
                 # I did this in case my file is huge to process row now and forget it (uses very little memory)
-                firstname = (each_student_names_and_id.get('STUDENT FIRST NAME') or '').strip()
-                surname = (each_student_names_and_id.get('STUDENT SURNAME') or '').strip()
+                firstname = (each_student_names_and_id.get('STUDENT FIRST NAME') or '').strip().upper()
+                surname = (each_student_names_and_id.get('STUDENT SURNAME') or '').strip().upper()
                 matric_number = (each_student_names_and_id.get('STUDENT MATRIC/REGISTRATION NUMBER') or '').strip()
                 programme = (each_student_names_and_id.get('PROGRAMME') or '').strip()
                 level = (each_student_names_and_id.get('LEVEL') or '').strip()
@@ -59,7 +59,22 @@ class FUPRE_CHE_Students_200_level:
         
         return cls.fupre_all_200_level_students
     
-
+    @property
+    def student_matricnum(self):
+        return self._matric_number
+    
+    @property
+    def student_fullname(self):
+        return self._full_name
+    
+    @property
+    def student_level(self):
+        return self._level
+    
+    @property
+    def student_programme(self):
+        return self._student_programme
+    
     @classmethod
     def instantiate_student_200level_course(cls):
         current_folder2 = os.path.dirname(__file__)
@@ -68,17 +83,16 @@ class FUPRE_CHE_Students_200_level:
             raise FileNotFoundError(f"CSV not found at: {file_path2}")
         with open (file_path2, 'r', newline='', encoding= "utf-8") as F2C:
             student_200level_courses = csv.DictReader(F2C, skipinitialspace=True)
-            #student_200level_courses = list(reader1)
 
             for each_course1 in student_200level_courses:
-                course_title = (each_course1.get("COURSE TITLE") or "").strip()
-                course_code = (each_course1.get("COURSE CODE") or "").strip()
+                course_title = (each_course1.get("COURSE TITLE") or "").strip().upper()
+                course_code = (each_course1.get("COURSE CODE") or "").strip().upper()
                 course_level = (each_course1.get("LEVEL") or "").strip()
                 course_creditunit = (each_course1.get("CREDITS") or "").strip()
                 course_type = (each_course1.get("TYPE") or "").strip()
                 if not (course_title and course_code and course_level and course_creditunit and course_type):
                     continue
-                course_title_code = f"{course_code} - {course_title}"
+                course_title_code = f"{course_code} {course_title}"
                 try: 
                     credit_unit = int(course_creditunit)
                 except ValueError:
@@ -105,14 +119,14 @@ class FUPRE_CHE_Students_200_level:
             student_100level_courses = csv.DictReader(F1C, skipinitialspace=True)
 
             for each_course2 in student_100level_courses:
-                course_title = (each_course2.get("COURSE TITLE") or "").strip()
-                course_code = (each_course2.get("COURSE CODE") or "").strip()
+                course_title = (each_course2.get("COURSE TITLE") or "").strip().upper()
+                course_code = (each_course2.get("COURSE CODE") or "").strip().upper()
                 course_level = (each_course2.get("LEVEL") or "").strip()
                 course_creditunit = (each_course2.get("CREDITS") or "").strip()
                 course_type = (each_course2.get("TYPE") or "").strip()
                 if not (course_title and course_code and course_level and course_creditunit and course_type):
                     continue
-                course_title_code = f"{course_code} - {course_title}"
+                course_title_code = f"{course_code} {course_title}"
                 
                 try: 
                     credit_unit = int(course_creditunit)
@@ -140,8 +154,8 @@ class FUPRE_CHE_Students_200_level:
            student_200level_elective = csv.DictReader(F2EC, skipinitialspace=True)
            
            for each_elective in student_200level_elective:
-                course_title = (each_elective.get("COURSE TITLE") or "").strip()
-                course_code = (each_elective.get("COURSE CODE") or "").strip()
+                course_title = (each_elective.get("COURSE TITLE") or "").strip().upper()
+                course_code = (each_elective.get("COURSE CODE") or "").strip().upper()
                 course_level = (each_elective.get("LEVEL") or "").strip()
                 course_creditunit = (each_elective.get("CREDITS") or "").strip()
                 course_type = (each_elective.get("TYPE") or "").strip()
@@ -153,7 +167,7 @@ class FUPRE_CHE_Students_200_level:
                 except ValueError:
                     continue
 
-                course_code_title = f"{course_code} - {course_title}"
+                course_code_title = f"{course_code} {course_title}"
 
                 cls.fupre_200levelstudent_elective[course_code_title] = {
                     "COURSE CREDIT UNIT":credit_unit,
@@ -177,7 +191,7 @@ class FUPRE_CHE_Students_200_level:
 
             for each_cgpa_value in student_cgpa_scale:
                 score = (each_cgpa_value.get("SCORE") or '').strip()
-                letter = (each_cgpa_value.get("LETTER") or '').strip()
+                letter = (each_cgpa_value.get("LETTER") or '').strip().upper()
                 points = (each_cgpa_value.get("POINTS(5.0 max)") or '').strip()
                 descriptor = (each_cgpa_value.get("DESCRIPTOR/CLASS") or '').strip()
 
